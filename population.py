@@ -3,12 +3,10 @@ from typing import Iterable, List
 
 from chromosome import Chromosome
 
-# Générateur pseudo-aléatoire partagé pour toutes les populations
-_RAND = random.Random()
-
 
 class Population:
-    def __init__(self, valeurs_initiales: Iterable[int]):
+    def __init__(self, valeurs_initiales: Iterable[int], rng: random.Random | None = None):
+        self.rand = rng or random.Random()
         self.individus: List[Chromosome] = []
         for val in valeurs_initiales:
             val = max(1, min(30, int(val)))  # borne dans [1, 30]
@@ -22,8 +20,8 @@ class Population:
 
     def selection_tournoi(self) -> Chromosome:
         # Sélectionne deux individus au hasard puis renvoie le meilleur
-        i = _RAND.randrange(len(self.individus))
-        j = _RAND.randrange(len(self.individus))
+        i = self.rand.randrange(len(self.individus))
+        j = self.rand.randrange(len(self.individus))
         if i == j:
             j = (j + 1) % len(self.individus)
         c1 = self.individus[i]
