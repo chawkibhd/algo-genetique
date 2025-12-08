@@ -9,7 +9,7 @@ class Population:
         self.rand = rng or random.Random()
         self.individus: List[Chromosome] = []
         for val in valeurs_initiales:
-            val = max(1, min(30, int(val)))  # borne dans [1, 30]
+            val = max(1, min(30, int(val)))
             self.individus.append(new_individu(val))
 
     def get_meilleur(self) -> Chromosome:
@@ -19,7 +19,6 @@ class Population:
         return sum(c.fitness for c in self.individus) / len(self.individus)
 
     def selection_tournoi(self) -> Chromosome:
-        # Sélectionne deux individus au hasard puis renvoie le meilleur
         i = self.rand.randrange(len(self.individus))
         j = self.rand.randrange(len(self.individus))
         if i == j:

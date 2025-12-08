@@ -6,7 +6,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter
 
-# Configure matplotlib avant l'import pour éviter les répertoires non accessibles
 _BASE_DIR = Path(__file__).parent
 _MPL_DIR = _BASE_DIR / ".mplconfig"
 _CACHE_DIR = _BASE_DIR / ".cache"
@@ -15,16 +14,13 @@ _CACHE_DIR.mkdir(exist_ok=True)
 os.environ.setdefault("MPLCONFIGDIR", str(_MPL_DIR))
 os.environ.setdefault("XDG_CACHE_HOME", str(_CACHE_DIR))
 
-import matplotlib  # noqa: E402
-
-# Utilise un backend sans affichage pour générer les figures en PNG
+import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
 
 from genetic_algorithm import AlgorithmeGenetique
 from population import Population
 
-# Même population de départ pour tous les scénarios
 VALEURS_INITIALES = [18, 6, 11, 27]
 
 SCENARIOS = [
@@ -91,7 +87,6 @@ def run_scenario(name: str, pc: float, pm: float, max_gen: int, seed: int) -> Sc
 
 
 def plot_fitness_curves(results: list[ScenarioResult], output_dir: Path) -> None:
-    # Meilleure fitness par génération (vecteur des fitness / fitness maximale par génération)
     plt.figure(figsize=(8, 4))
     for res in results:
         plt.plot(range(len(res.best_vector)), res.best_vector, marker="o", label=res.name)
@@ -104,7 +99,6 @@ def plot_fitness_curves(results: list[ScenarioResult], output_dir: Path) -> None
     plt.savefig(output_dir / "fitness_max_par_generation.png", dpi=200)
     plt.close()
 
-    # Fitness moyenne par génération
     plt.figure(figsize=(8, 4))
     for res in results:
         plt.plot(range(len(res.mean_vector)), res.mean_vector, marker="o", label=res.name)
@@ -117,7 +111,6 @@ def plot_fitness_curves(results: list[ScenarioResult], output_dir: Path) -> None
     plt.savefig(output_dir / "fitness_moyenne_par_generation.png", dpi=200)
     plt.close()
 
-    # Fitness maximale finale (barres)
     plt.figure(figsize=(6, 4))
     names = [r.name for r in results]
     values = [r.best_final for r in results]
@@ -170,7 +163,7 @@ def main() -> None:
     results: list[ScenarioResult] = []
 
     for idx, (name, pc, pm, max_gen) in enumerate(SCENARIOS):
-        seed = 42  # graine fixe pour comparer les scénarios dans les mêmes conditions
+        seed = 42
         res = run_scenario(name, pc, pm, max_gen, seed)
         results.append(res)
 

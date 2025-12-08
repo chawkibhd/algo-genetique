@@ -20,7 +20,6 @@ class AlgorithmeGenetique:
         self.nouvelles_solutions_acceptees = 0
 
     def executer(self) -> Chromosome:
-        # Génération 0
         self.meilleurs_fitness_par_gen.append(self.population.get_meilleur().fitness)
         self.moyenne_fitness_par_gen.append(self.population.get_moyenne_fitness())
 
